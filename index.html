@@ -1,0 +1,2574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRAINBATTLES • Ultimate Gamified Learning Platform</title>
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;600;700&family=Poppins:wght@300;400;600;700;800&family=Bebas+Neue&family=Righteous&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Bright & Vibrant Colors */
+            --primary: #ff1493; /* Deep Pink */
+            --primary-dark: #ff007f;
+            --secondary: #00ffff; /* Cyan */
+            --secondary-dark: #00cccc;
+            --accent-1: #ffff00; /* Yellow */
+            --accent-2: #ff00ff; /* Magenta */
+            --accent-3: #00ff00; /* Lime */
+            --accent-4: #ffa500; /* Orange */
+            --accent-5: #9400d3; /* Violet */
+            --success: #00ff7f;
+            --danger: #ff4500;
+            --warning: #ffd700;
+            --dark: #0a0a1a;
+            --white: #ffffff;
+            
+            /* 3D Shadows */
+            --shadow-3d-small: 0 5px 0 #ff1493, 0 10px 20px rgba(255,20,147,0.3);
+            --shadow-3d-medium: 0 8px 0 #00ffff, 0 15px 30px rgba(0,255,255,0.3);
+            --shadow-3d-large: 0 10px 0 #ff00ff, 0 20px 40px rgba(255,0,255,0.3);
+            --shadow-3d-xl: 0 15px 0 #ffff00, 0 25px 50px rgba(255,255,0,0.3);
+            --shadow-3d-xxl: 0 20px 0 #00ff00, 0 30px 60px rgba(0,255,0,0.3);
+            
+            /* Gradients */
+            --gradient-rainbow: linear-gradient(135deg, #ff1493, #00ffff, #ffff00, #ff00ff, #00ff00, #ffa500);
+            --gradient-pink-cyan: linear-gradient(135deg, #ff1493, #00ffff);
+            --gradient-yellow-magenta: linear-gradient(135deg, #ffff00, #ff00ff);
+            --gradient-green-orange: linear-gradient(135deg, #00ff00, #ffa500);
+            --gradient-violet-pink: linear-gradient(135deg, #9400d3, #ff1493);
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background Bubbles */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 30%, rgba(255,20,147,0.2) 0%, transparent 30%),
+                        radial-gradient(circle at 80% 70%, rgba(0,255,255,0.2) 0%, transparent 30%),
+                        radial-gradient(circle at 40% 80%, rgba(255,255,0,0.2) 0%, transparent 30%),
+                        radial-gradient(circle at 70% 20%, rgba(255,0,255,0.2) 0%, transparent 30%);
+            animation: bubbleMove 20s infinite alternate;
+        }
+
+        @keyframes bubbleMove {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .app-container {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 60px;
+            overflow: hidden;
+            box-shadow: var(--shadow-3d-xxl);
+            position: relative;
+            z-index: 1;
+            border: 3px solid rgba(255,255,255,0.3);
+            transform: perspective(1000px) rotateX(2deg);
+            transition: transform 0.3s;
+        }
+
+        .app-container:hover {
+            transform: perspective(1000px) rotateX(0deg) translateY(-5px);
+        }
+
+        /* 3D Logo Section */
+        .logo-3d-wrapper {
+            position: relative;
+            display: inline-block;
+            transform-style: preserve-3d;
+            animation: float3D 6s infinite ease-in-out;
+        }
+
+        @keyframes float3D {
+            0%, 100% { transform: translateY(0) rotateY(0); }
+            50% { transform: translateY(-20px) rotateY(10deg); }
+        }
+
+        .logo-main {
+            font-family: 'Anton', sans-serif;
+            font-size: 5rem;
+            font-weight: 900;
+            background: var(--gradient-rainbow);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 5px 5px 0 rgba(255,20,147,0.5), 10px 10px 0 rgba(0,255,255,0.3), 15px 15px 0 rgba(255,255,0,0.2);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            line-height: 1;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: logoGlitch 3s infinite;
+        }
+
+        @keyframes logoGlitch {
+            0%, 100% { transform: translate(0); }
+            92% { transform: translate(0); }
+            93% { transform: translate(-5px, 5px); }
+            94% { transform: translate(5px, -5px); }
+            95% { transform: translate(-5px, -5px); }
+            96% { transform: translate(5px, 5px); }
+            97% { transform: translate(0); }
+        }
+
+        .logo-main::before {
+            content: 'BRAINBATTLES';
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background: var(--gradient-rainbow);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: blur(20px);
+            opacity: 0.7;
+            transform: translateZ(-20px);
+        }
+
+        .logo-main::after {
+            content: 'BRAINBATTLES';
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: -2;
+            background: var(--gradient-rainbow);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: blur(40px);
+            opacity: 0.3;
+            transform: translateZ(-40px);
+        }
+
+        .slogan {
+            font-family: 'Righteous', cursive;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            text-shadow: 3px 3px 0 var(--primary), 6px 6px 0 var(--secondary);
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+            padding: 12px 35px;
+            border-radius: 50px;
+            border: 2px solid var(--white);
+            display: inline-block;
+            margin-top: 15px;
+            backdrop-filter: blur(5px);
+            transform: perspective(500px) rotateX(5deg);
+            box-shadow: var(--shadow-3d-medium);
+        }
+
+        /* Header */
+        .header {
+            padding: 30px 40px;
+            background: linear-gradient(135deg, rgba(255,20,147,0.2), rgba(0,255,255,0.2));
+            border-bottom: 4px solid var(--white);
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-rainbow);
+            animation: borderMove 3s linear infinite;
+        }
+
+        @keyframes borderMove {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .brand-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: var(--gradient-pink-cyan);
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            border: 3px solid var(--white);
+            box-shadow: var(--shadow-3d-medium);
+            transform: perspective(500px) rotateY(-5deg);
+            transition: all 0.3s;
+        }
+
+        .user-info:hover {
+            transform: perspective(500px) rotateY(0deg) translateY(-5px) scale(1.05);
+            box-shadow: var(--shadow-3d-large);
+        }
+
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-yellow-magenta);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            border: 4px solid var(--white);
+            box-shadow: 0 5px 0 rgba(0,0,0,0.2);
+        }
+
+        .user-details {
+            color: var(--white);
+            font-weight: 600;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+        }
+
+        .user-name {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .user-level {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Stats Cards - 3D Design */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 25px;
+            border-radius: 40px;
+            border: 3px solid var(--white);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+            box-shadow: var(--shadow-3d-small);
+            transform: perspective(500px) rotateX(5deg) rotateY(2deg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: var(--gradient-rainbow);
+            animation: rotate 4s linear infinite;
+            opacity: 0;
+            z-index: 0;
+        }
+
+        .stat-card:hover::before {
+            opacity: 0.3;
+        }
+
+        .stat-card:hover {
+            transform: perspective(500px) rotateX(0deg) rotateY(0deg) translateY(-15px) scale(1.05);
+            box-shadow: var(--shadow-3d-xl);
+        }
+
+        .stat-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-label {
+            color: var(--white);
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+        }
+
+        .stat-value {
+            font-family: 'Anton', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 900;
+            color: var(--white);
+            text-shadow: 4px 4px 0 var(--primary), 8px 8px 0 var(--secondary);
+            line-height: 1;
+        }
+
+        .stat-trend {
+            color: var(--accent-1);
+            font-size: 1rem;
+            margin-top: 5px;
+            font-weight: 600;
+            text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
+        }
+
+        /* Navigation - 3D Buttons */
+        .nav-menu {
+            display: flex;
+            gap: 15px;
+            padding: 20px 40px;
+            background: linear-gradient(135deg, rgba(255,20,147,0.3), rgba(0,255,255,0.3));
+            flex-wrap: wrap;
+        }
+
+        .nav-item {
+            flex: 1;
+            min-width: 100px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 3px solid var(--white);
+            border-radius: 50px;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: var(--white);
+            cursor: pointer;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            box-shadow: var(--shadow-3d-small);
+            transform: perspective(500px) rotateY(2deg);
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-item:hover {
+            background: var(--gradient-pink-cyan);
+            transform: perspective(500px) rotateY(-5deg) translateY(-5px) scale(1.05);
+            box-shadow: var(--shadow-3d-large);
+            border-color: var(--white);
+        }
+
+        .nav-item.active {
+            background: var(--gradient-pink-cyan);
+            border-color: var(--white);
+            box-shadow: var(--shadow-3d-medium);
+        }
+
+        /* Content Area */
+        .content-area {
+            min-height: 600px;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        /* Battle Arena */
+        .battle-arena {
+            display: none;
+            animation: slideIn3D 0.6s ease;
+        }
+
+        .battle-arena.active {
+            display: block;
+        }
+
+        @keyframes slideIn3D {
+            from { opacity: 0; transform: perspective(1000px) rotateX(15deg) translateY(50px); }
+            to { opacity: 1; transform: perspective(1000px) rotateX(0) translateY(0); }
+        }
+
+        .arena-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .category-badge {
+            background: var(--gradient-pink-cyan);
+            color: var(--white);
+            padding: 15px 35px;
+            border-radius: 60px;
+            font-family: 'Anton', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            border: 4px solid var(--white);
+            box-shadow: var(--shadow-3d-large);
+            transform: perspective(500px) rotateX(5deg);
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.3);
+        }
+
+        .round-info {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px 35px;
+            border-radius: 60px;
+            color: var(--white);
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            font-size: 1.3rem;
+            border: 3px solid var(--white);
+            box-shadow: var(--shadow-3d-medium);
+            backdrop-filter: blur(5px);
+        }
+
+        /* Game Modes */
+        .mode-selector {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            padding: 12px 30px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 3px solid var(--white);
+            border-radius: 50px;
+            color: var(--white);
+            cursor: pointer;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            box-shadow: var(--shadow-3d-small);
+            transform: perspective(500px) rotateY(2deg);
+        }
+
+        .mode-btn:hover {
+            background: var(--gradient-yellow-magenta);
+            transform: perspective(500px) rotateY(-5deg) translateY(-5px);
+            box-shadow: var(--shadow-3d-large);
+        }
+
+        .mode-btn.active {
+            background: var(--gradient-yellow-magenta);
+            border-color: var(--white);
+        }
+
+        /* Power-ups */
+        .powerups-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .powerup-btn {
+            padding: 12px 30px;
+            background: var(--gradient-green-orange);
+            border: none;
+            border-radius: 50px;
+            color: var(--dark);
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            border: 3px solid var(--white);
+            box-shadow: var(--shadow-3d-medium);
+            transform: perspective(500px) rotateY(3deg);
+            transition: all 0.3s;
+        }
+
+        .powerup-btn:hover:not(:disabled) {
+            transform: perspective(500px) rotateY(-5deg) translateY(-8px) scale(1.05);
+            box-shadow: var(--shadow-3d-xl);
+        }
+
+        .powerup-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .powerup-count {
+            background: var(--white);
+            padding: 3px 12px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        /* Question Card - 3D */
+        .question-card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 60px;
+            border-radius: 60px;
+            margin-bottom: 30px;
+            border: 4px solid var(--white);
+            box-shadow: var(--shadow-3d-xl);
+            transform: perspective(1000px) rotateX(3deg);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-card::after {
+            content: '⚔️';
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            font-size: 15rem;
+            opacity: 0.1;
+            transform: rotate(-15deg);
+            color: var(--white);
+            animation: float 6s infinite;
+        }
+
+        .question-card:hover {
+            transform: perspective(1000px) rotateX(0deg) translateY(-10px);
+            box-shadow: var(--shadow-3d-xxl);
+        }
+
+        .question-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--white);
+            text-shadow: 4px 4px 0 var(--primary), 8px 8px 0 var(--secondary);
+            line-height: 1.4;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .option-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 4px solid var(--white);
+            border-radius: 40px;
+            padding: 30px;
+            color: var(--white);
+            font-size: 1.4rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.3s;
+            box-shadow: var(--shadow-3d-medium);
+            transform: perspective(500px) rotateY(3deg);
+            backdrop-filter: blur(5px);
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--white);
+            background: var(--gradient-pink-cyan);
+            transform: perspective(500px) rotateY(-5deg) translateY(-8px) translateX(8px);
+            box-shadow: var(--shadow-3d-xl);
+        }
+
+        .option-btn.correct {
+            background: linear-gradient(135deg, #00ff7f, #00ffff);
+            border-color: var(--white);
+            animation: correct3D 0.5s ease;
+        }
+
+        .option-btn.wrong {
+            background: linear-gradient(135deg, #ff4500, #ff6347);
+            border-color: var(--white);
+            animation: wrong3D 0.5s ease;
+        }
+
+        @keyframes correct3D {
+            0%, 100% { transform: perspective(500px) rotateY(0) scale(1); }
+            50% { transform: perspective(500px) rotateY(10deg) scale(1.1); }
+        }
+
+        @keyframes wrong3D {
+            0%, 100% { transform: perspective(500px) rotateY(0) translateX(0); }
+            25% { transform: perspective(500px) rotateY(-10deg) translateX(-15px); }
+            75% { transform: perspective(500px) rotateY(10deg) translateX(15px); }
+        }
+
+        .option-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* Continue Battle Button - 3D */
+        .action-btn {
+            width: 100%;
+            padding: 25px;
+            background: var(--gradient-rainbow);
+            color: var(--white);
+            border: none;
+            border-radius: 60px;
+            font-family: 'Anton', sans-serif;
+            font-size: 2.2rem;
+            letter-spacing: 4px;
+            cursor: pointer;
+            border: 4px solid var(--white);
+            box-shadow: var(--shadow-3d-xxl);
+            transform: perspective(500px) rotateX(5deg);
+            transition: all 0.3s;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.3);
+        }
+
+        .action-btn:hover:not(:disabled) {
+            transform: perspective(500px) rotateX(0deg) translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 0 var(--primary), 0 40px 60px rgba(255,20,147,0.5);
+        }
+
+        .action-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Profile Section */
+        .profile-section {
+            display: none;
+            animation: slideIn3D 0.6s ease;
+        }
+
+        .profile-section.active {
+            display: block;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 30px;
+        }
+
+        .profile-card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 40px;
+            border-radius: 50px;
+            border: 4px solid var(--white);
+            box-shadow: var(--shadow-3d-xl);
+            transform: perspective(1000px) rotateX(3deg);
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            background: var(--gradient-rainbow);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            border: 5px solid var(--white);
+            box-shadow: var(--shadow-3d-large);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .profile-avatar:hover {
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: 0 20px 0 var(--primary), 0 30px 50px rgba(255,20,147,0.5);
+        }
+
+        .profile-name {
+            font-family: 'Anton', sans-serif;
+            font-size: 2.2rem;
+            color: var(--white);
+            text-shadow: 3px 3px 0 var(--primary), 6px 6px 0 var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .profile-bio {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 30px;
+            margin-bottom: 30px;
+            color: var(--white);
+            cursor: pointer;
+            border: 2px solid var(--white);
+            font-size: 1.1rem;
+        }
+
+        .profile-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .profile-stat-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 30px;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .profile-stat-value {
+            font-family: 'Anton', sans-serif;
+            font-size: 2.2rem;
+            color: var(--accent-1);
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+        }
+
+        .history-list {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 30px;
+            border-radius: 50px;
+            border: 4px solid var(--white);
+            box-shadow: var(--shadow-3d-large);
+            backdrop-filter: blur(10px);
+        }
+
+        .history-list h3 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 2rem;
+            text-shadow: 2px 2px 0 var(--primary);
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            color: var(--white);
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .history-item:hover {
+            background: var(--gradient-pink-cyan);
+            transform: translateX(15px);
+            border-radius: 30px;
+            padding: 15px 25px;
+        }
+
+        /* Topics Section */
+        .topics-section {
+            display: none;
+            animation: slideIn3D 0.6s ease;
+        }
+
+        .topics-section.active {
+            display: block;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .main-category {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 30px;
+            border-radius: 50px;
+            border: 4px solid var(--white);
+            box-shadow: var(--shadow-3d-large);
+            backdrop-filter: blur(10px);
+        }
+
+        .main-category h2 {
+            font-family: 'Anton', sans-serif;
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+            text-shadow: 3px 3px 0 var(--primary), 6px 6px 0 var(--secondary);
+        }
+
+        .subcategory-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 40px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            color: var(--white);
+            font-size: 1.3rem;
+            border: 2px solid var(--white);
+            transition: all 0.3s;
+            transform: perspective(500px) rotateY(2deg);
+        }
+
+        .subcategory-item:hover {
+            background: var(--gradient-yellow-magenta);
+            transform: perspective(500px) rotateY(-5deg) translateX(15px) scale(1.02);
+            box-shadow: var(--shadow-3d-large);
+        }
+
+        .subcategory-stats {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 1rem;
+            border: 1px solid var(--white);
+        }
+
+        /* Badges Section */
+        .badges-section {
+            display: none;
+            animation: slideIn3D 0.6s ease;
+        }
+
+        .badges-section.active {
+            display: block;
+        }
+
+        .tier-title {
+            font-family: 'Anton', sans-serif;
+            font-size: 2.5rem;
+            color: var(--white);
+            margin: 30px 0 20px;
+            text-shadow: 4px 4px 0 var(--primary), 8px 8px 0 var(--secondary);
+        }
+
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .badge-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 30px;
+            border-radius: 40px;
+            text-align: center;
+            border: 4px solid var(--white);
+            box-shadow: var(--shadow-3d-medium);
+            transform: perspective(500px) rotateY(3deg);
+            transition: all 0.3s;
+            color: var(--white);
+        }
+
+        .badge-item:hover {
+            transform: perspective(500px) rotateY(-5deg) translateY(-10px) scale(1.05);
+            box-shadow: var(--shadow-3d-xl);
+        }
+
+        .badge-item.unlocked {
+            background: var(--gradient-green-orange);
+        }
+
+        .badge-icon {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 10px 0 rgba(0,0,0,0.2));
+        }
+
+        .badge-name {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+        }
+
+        /* Leaderboard */
+        .leaderboard-section {
+            display: none;
+            animation: slideIn3D 0.6s ease;
+        }
+
+        .leaderboard-section.active {
+            display: block;
+        }
+
+        .leaderboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .leaderboard-header h2 {
+            font-family: 'Anton', sans-serif;
+            font-size: 2.5rem;
+            color: var(--white);
+            text-shadow: 4px 4px 0 var(--primary), 8px 8px 0 var(--secondary);
+        }
+
+        .leaderboard-filters {
+            display: flex;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 3px solid var(--white);
+            border-radius: 50px;
+            color: var(--white);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: var(--shadow-3d-small);
+        }
+
+        .filter-btn:hover {
+            background: var(--gradient-pink-cyan);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-3d-medium);
+        }
+
+        .filter-btn.active {
+            background: var(--gradient-pink-cyan);
+        }
+
+        .leaderboard-list {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+            overflow: hidden;
+            border: 4px solid var(--white);
+            box-shadow: var(--shadow-3d-xl);
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            padding: 20px 30px;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            color: var(--white);
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .leaderboard-item:hover {
+            background: var(--gradient-violet-pink);
+            transform: translateX(15px);
+        }
+
+        .leaderboard-rank {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-rainbow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 25px;
+            font-size: 1.5rem;
+            border: 3px solid var(--white);
+            box-shadow: 0 5px 0 rgba(0,0,0,0.2);
+        }
+
+        .leaderboard-name {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .leaderboard-points {
+            font-family: 'Anton', sans-serif;
+            font-size: 2.2rem;
+            color: var(--accent-1);
+            margin-left: auto;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+        }
+
+        /* Shop Section */
+        .shop-section {
+            display: none;
+            animation: slideIn3D 0.6s ease;
+        }
+
+        .shop-section.active {
+            display: block;
+        }
+
+        .shop-section h2 {
+            font-family: 'Anton', sans-serif;
+            font-size: 2.5rem;
+            color: var(--white);
+            margin-bottom: 30px;
+            text-shadow: 4px 4px 0 var(--primary), 8px 8px 0 var(--secondary);
+        }
+
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .shop-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 40px;
+            border-radius: 50px;
+            text-align: center;
+            border: 4px solid var(--white);
+            box-shadow: var(--shadow-3d-large);
+            transform: perspective(500px) rotateY(3deg);
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--white);
+        }
+
+        .shop-item:hover {
+            transform: perspective(500px) rotateY(-5deg) translateY(-15px) scale(1.05);
+            box-shadow: var(--shadow-3d-xxl);
+            background: var(--gradient-pink-cyan);
+        }
+
+        .shop-item-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 15px 0 rgba(0,0,0,0.2));
+        }
+
+        .shop-item-name {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .shop-item-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-1);
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            gap: 20px;
+            padding: 30px 40px;
+            background: linear-gradient(135deg, rgba(255,20,147,0.4), rgba(0,255,255,0.4));
+            flex-wrap: wrap;
+        }
+
+        .quick-btn {
+            flex: 1;
+            min-width: 200px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 3px solid var(--white);
+            border-radius: 50px;
+            padding: 20px 30px;
+            color: var(--white);
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: var(--shadow-3d-medium);
+            transform: perspective(500px) rotateY(2deg);
+            backdrop-filter: blur(5px);
+        }
+
+        .quick-btn:hover {
+            background: var(--gradient-rainbow);
+            transform: perspective(500px) rotateY(-5deg) translateY(-8px) scale(1.05);
+            box-shadow: var(--shadow-3d-xl);
+        }
+
+        .quick-btn.primary {
+            background: var(--gradient-rainbow);
+            border-color: var(--white);
+        }
+
+        /* Voice Button - 3D */
+        .voice-btn {
+            position: fixed;
+            bottom: 50px;
+            right: 50px;
+            width: 100px;
+            height: 100px;
+            background: var(--gradient-rainbow);
+            border: none;
+            border-radius: 50%;
+            color: var(--white);
+            font-size: 3.5rem;
+            cursor: pointer;
+            box-shadow: 0 20px 0 var(--primary), 0 30px 60px rgba(255,20,147,0.5);
+            z-index: 1000;
+            border: 5px solid var(--white);
+            animation: voicePulse3D 2s infinite;
+            transform: perspective(500px) rotateY(5deg);
+        }
+
+        @keyframes voicePulse3D {
+            0%, 100% { transform: perspective(500px) rotateY(5deg) scale(1); box-shadow: 0 20px 0 var(--primary), 0 30px 60px rgba(255,20,147,0.5); }
+            50% { transform: perspective(500px) rotateY(10deg) scale(1.1); box-shadow: 0 25px 0 var(--secondary), 0 40px 70px rgba(0,255,255,0.5); }
+        }
+
+        .voice-btn.listening {
+            background: linear-gradient(135deg, #00ff7f, #00ffff);
+            animation: voiceActive3D 0.5s infinite;
+        }
+
+        @keyframes voiceActive3D {
+            0%, 100% { transform: perspective(500px) rotateY(5deg) scale(1); box-shadow: 0 20px 0 #00ff7f; }
+            50% { transform: perspective(500px) rotateY(15deg) scale(1.2); box-shadow: 0 30px 0 #00ff7f; }
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(15px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-card {
+            background: linear-gradient(135deg, rgba(255,20,147,0.2), rgba(0,255,255,0.2));
+            padding: 50px;
+            border-radius: 70px;
+            max-width: 600px;
+            width: 90%;
+            border: 5px solid var(--white);
+            box-shadow: var(--shadow-3d-xxl);
+            transform: perspective(1000px) rotateX(3deg);
+            animation: modalPop3D 0.5s ease;
+            position: relative;
+        }
+
+        @keyframes modalPop3D {
+            from { opacity: 0; transform: perspective(1000px) rotateX(30deg) scale(0.7); }
+            to { opacity: 1; transform: perspective(1000px) rotateX(3deg) scale(1); }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--danger);
+            border: 4px solid var(--white);
+            border-radius: 50%;
+            color: var(--white);
+            font-size: 2.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 0 #b22222;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 8px 0 #b22222;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 3px solid var(--white);
+            border-radius: 50px;
+            color: var(--white);
+            cursor: pointer;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .auth-tab:hover {
+            background: var(--gradient-pink-cyan);
+            transform: translateY(-5px);
+        }
+
+        .auth-tab.active {
+            background: var(--gradient-pink-cyan);
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .auth-input {
+            width: 100%;
+            padding: 18px;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 3px solid var(--white);
+            border-radius: 40px;
+            color: var(--white);
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .auth-input:focus {
+            outline: none;
+            border-color: var(--accent-1);
+            box-shadow: 0 0 0 5px rgba(255,255,0,0.3);
+        }
+
+        .auth-input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--gradient-rainbow);
+            border: none;
+            border-radius: 40px;
+            color: var(--white);
+            font-size: 1.4rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 3px solid var(--white);
+            box-shadow: var(--shadow-3d-medium);
+            transition: all 0.3s;
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-3d-xl);
+        }
+
+        /* Room Items */
+        .room-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 40px;
+            margin-bottom: 15px;
+            color: var(--white);
+            border: 3px solid var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.2rem;
+        }
+
+        .join-btn {
+            padding: 12px 30px;
+            background: var(--gradient-green-orange);
+            border: none;
+            border-radius: 50px;
+            color: var(--white);
+            font-weight: 700;
+            cursor: pointer;
+            border: 2px solid var(--white);
+            box-shadow: 0 5px 0 #228b22;
+        }
+
+        .start-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--gradient-rainbow);
+            border: none;
+            border-radius: 50px;
+            color: var(--white);
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 3px solid var(--white);
+            margin-top: 20px;
+            box-shadow: var(--shadow-3d-medium);
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 50px;
+            left: 50px;
+            z-index: 3000;
+        }
+
+        .toast {
+            background: linear-gradient(135deg, rgba(255,20,147,0.9), rgba(0,255,255,0.9));
+            padding: 20px 35px;
+            border-radius: 60px;
+            margin-top: 10px;
+            color: var(--white);
+            border-left: 8px solid var(--accent-1);
+            border: 3px solid var(--white);
+            backdrop-filter: blur(10px);
+            animation: toast3D 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-3d-large);
+            transform: perspective(500px) rotateX(2deg);
+        }
+
+        .toast.success { border-left-color: #00ff7f; }
+        .toast.error { border-left-color: #ff4500; }
+
+        @keyframes toast3D {
+            from { transform: perspective(500px) rotateX(-20deg) translateX(-100%); opacity: 0; }
+            to { transform: perspective(500px) rotateX(2deg) translateX(0); opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo-main { font-size: 3rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .options-grid { grid-template-columns: 1fr; }
+            .profile-grid { grid-template-columns: 1fr; }
+            .category-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="brand-section">
+                <div class="logo-3d-wrapper">
+                    <div class="logo-main">BRAINBATTLES</div>
+                    <div class="slogan">⚔️ TRAIN YOUR BRAIN • WIN THE BATTLE ⚔️</div>
+                </div>
+                <div class="user-info" onclick="showAuthModal()" id="userInfo">
+                    <div class="user-avatar" id="headerAvatar">🧑</div>
+                    <div class="user-details">
+                        <div class="user-name" id="headerName">GUEST</div>
+                        <div class="user-level" id="headerLevel">LEVEL 1</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">⚡ POINTS</div>
+                    <div class="stat-value" id="points">0</div>
+                    <div class="stat-trend">↑ +120 today</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">🎯 LEVEL</div>
+                    <div class="stat-value" id="level">1</div>
+                    <div class="stat-trend">Next: 100 pts</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">🔥 STREAK</div>
+                    <div class="stat-value" id="dailyStreak">0</div>
+                    <div class="stat-trend">Best: 7 days</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">🎯 ACCURACY</div>
+                    <div class="stat-value" id="accuracy">0%</div>
+                    <div class="stat-trend">↑ +5% this week</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-menu">
+            <div class="nav-item active" onclick="switchSection('battle', this)">⚔️ BATTLE</div>
+            <div class="nav-item" onclick="switchSection('profile', this)">👤 PROFILE</div>
+            <div class="nav-item" onclick="switchSection('topics', this)">📚 TOPICS</div>
+            <div class="nav-item" onclick="switchSection('badges', this)">🏆 BADGES</div>
+            <div class="nav-item" onclick="switchSection('leaderboard', this)">📊 RANK</div>
+            <div class="nav-item" onclick="switchSection('shop', this)">🛍️ SHOP</div>
+            <div class="nav-item" onclick="showMultiplayer()">👥 MULTIPLAYER</div>
+            <div class="nav-item" onclick="showTournament()">🏆 TOURNAMENT</div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- Battle Arena -->
+            <div id="battleSection" class="battle-arena active">
+                <div class="arena-header">
+                    <div class="category-badge" id="currentCategory">💻 PYTHON</div>
+                    <div class="round-info" id="roundInfo">CLASSIC • Q1/5</div>
+                </div>
+
+                <div class="mode-selector">
+                    <button class="mode-btn active" onclick="setGameMode('classic')">⚔️ CLASSIC</button>
+                    <button class="mode-btn" onclick="setGameMode('speed')">⚡ SPEED</button>
+                    <button class="mode-btn" onclick="setGameMode('survival')">💀 SURVIVAL</button>
+                </div>
+
+                <div class="powerups-container" id="powerups">
+                    <button class="powerup-btn" onclick="usePowerup('50-50')" id="powerup-50">
+                        <span>🔮</span> 50-50
+                        <span class="powerup-count" id="count-50">3</span>
+                    </button>
+                    <button class="powerup-btn" onclick="usePowerup('double')" id="powerup-double">
+                        <span>2️⃣</span> DOUBLE
+                        <span class="powerup-count" id="count-double">2</span>
+                    </button>
+                    <button class="powerup-btn" onclick="usePowerup('skip')" id="powerup-skip">
+                        <span>⏭️</span> SKIP
+                        <span class="powerup-count" id="count-skip">1</span>
+                    </button>
+                    <button class="powerup-btn" onclick="usePowerup('hint')" id="powerup-hint">
+                        <span>💡</span> HINT
+                        <span class="powerup-count" id="count-hint">3</span>
+                    </button>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-text" id="question">LOGIN TO START BATTLE!</div>
+                </div>
+
+                <div class="options-grid" id="options">
+                    <button class="option-btn" onclick="selectOption(0)" disabled>LOGIN REQUIRED</button>
+                    <button class="option-btn" onclick="selectOption(1)" disabled>LOGIN REQUIRED</button>
+                    <button class="option-btn" onclick="selectOption(2)" disabled>LOGIN REQUIRED</button>
+                    <button class="option-btn" onclick="selectOption(3)" disabled>LOGIN REQUIRED</button>
+                </div>
+
+                <button class="action-btn" id="nextBtn" onclick="nextQuestion()" disabled>⚔️ CONTINUE BATTLE →</button>
+            </div>
+
+            <!-- Profile Section -->
+            <div id="profileSection" class="profile-section">
+                <div class="profile-grid">
+                    <div class="profile-card">
+                        <div class="profile-avatar" id="profileAvatar" onclick="changeAvatar()">🧑</div>
+                        <div class="profile-name" id="profileName">GUEST</div>
+                        <div class="profile-bio" id="profileBio" onclick="editBio()">⚔️ CLICK TO EDIT BIO</div>
+                        
+                        <div class="profile-stats-grid">
+                            <div class="profile-stat-item">
+                                <div class="profile-stat-value" id="profileLevel">1</div>
+                                <div>LEVEL</div>
+                            </div>
+                            <div class="profile-stat-item">
+                                <div class="profile-stat-value" id="profilePoints">0</div>
+                                <div>POINTS</div>
+                            </div>
+                            <div class="profile-stat-item">
+                                <div class="profile-stat-value" id="profileWins">0</div>
+                                <div>WINS</div>
+                            </div>
+                            <div class="profile-stat-item">
+                                <div class="profile-stat-value" id="profileAccuracy">0%</div>
+                                <div>ACCURACY</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="history-list">
+                        <h3>📜 BATTLE HISTORY</h3>
+                        <div id="gameHistory"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topics Section -->
+            <div id="topicsSection" class="topics-section">
+                <div class="category-grid">
+                    <div class="main-category">
+                        <h2>💻 PROGRAMMING</h2>
+                        <div class="subcategory-list">
+                            <div class="subcategory-item" onclick="startQuiz('python')">
+                                <span>PYTHON</span>
+                                <span class="subcategory-stats">50 Q</span>
+                            </div>
+                            <div class="subcategory-item" onclick="startQuiz('javascript')">
+                                <span>JAVASCRIPT</span>
+                                <span class="subcategory-stats">50 Q</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="main-category">
+                        <h2>🌍 GENERAL KNOWLEDGE</h2>
+                        <div class="subcategory-list">
+                            <div class="subcategory-item" onclick="startQuiz('science')">
+                                <span>SCIENCE</span>
+                                <span class="subcategory-stats">25 Q</span>
+                            </div>
+                            <div class="subcategory-item" onclick="startQuiz('history')">
+                                <span>HISTORY</span>
+                                <span class="subcategory-stats">25 Q</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Badges Section -->
+            <div id="badgesSection" class="badges-section">
+                <h3 class="tier-title">🥉 BRONZE TIER</h3>
+                <div class="badges-grid" id="bronzeBadges"></div>
+                
+                <h3 class="tier-title">🥈 SILVER TIER</h3>
+                <div class="badges-grid" id="silverBadges"></div>
+                
+                <h3 class="tier-title">🥇 GOLD TIER</h3>
+                <div class="badges-grid" id="goldBadges"></div>
+                
+                <h3 class="tier-title">💎 DIAMOND TIER</h3>
+                <div class="badges-grid" id="diamondBadges"></div>
+            </div>
+
+            <!-- Leaderboard Section -->
+            <div id="leaderboardSection" class="leaderboard-section">
+                <div class="leaderboard-header">
+                    <h2>🏆 HALL OF FAME</h2>
+                    <div class="leaderboard-filters">
+                        <button class="filter-btn active" onclick="filterLeaderboard('global')">🌍 GLOBAL</button>
+                        <button class="filter-btn" onclick="filterLeaderboard('weekly')">📅 WEEKLY</button>
+                        <button class="filter-btn" onclick="filterLeaderboard('friends')">👥 FRIENDS</button>
+                    </div>
+                </div>
+                <div class="leaderboard-list" id="leaderboard"></div>
+            </div>
+
+            <!-- Shop Section -->
+            <div id="shopSection" class="shop-section">
+                <h2>🛍️ AVATAR SHOP</h2>
+                <div class="shop-grid" id="shopItems"></div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <button class="quick-btn" onclick="switchSection('topics')">📚 TOPICS</button>
+            <button class="quick-btn primary" onclick="quickBattle()">⚔️ QUICK BATTLE</button>
+            <button class="quick-btn" onclick="showMultiplayer()">👥 MULTIPLAYER</button>
+            <button class="quick-btn" onclick="logout()">🚪 LOGOUT</button>
+        </div>
+    </div>
+
+    <!-- Voice Button -->
+    <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🎤</button>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-card">
+            <div class="modal-close" onclick="closeModal('authModal')">×</div>
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuthTab('login')">LOGIN</button>
+                <button class="auth-tab" onclick="switchAuthTab('register')">REGISTER</button>
+            </div>
+            
+            <div id="loginForm" class="auth-form active">
+                <input type="text" id="loginUsername" class="auth-input" placeholder="USERNAME">
+                <input type="password" id="loginPassword" class="auth-input" placeholder="PASSWORD">
+                <button class="auth-btn" onclick="handleLogin()">ENTER ARENA</button>
+            </div>
+            
+            <div id="registerForm" class="auth-form">
+                <input type="text" id="regUsername" class="auth-input" placeholder="USERNAME">
+                <input type="email" id="regEmail" class="auth-input" placeholder="EMAIL">
+                <input type="password" id="regPassword" class="auth-input" placeholder="PASSWORD">
+                <input type="password" id="regConfirm" class="auth-input" placeholder="CONFIRM">
+                <button class="auth-btn" onclick="handleRegister()">CREATE WARRIOR</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Multiplayer Modal -->
+    <div class="modal" id="multiplayerModal">
+        <div class="modal-card">
+            <div class="modal-close" onclick="closeModal('multiplayerModal')">×</div>
+            <h2 style="color: white; font-family: 'Anton'; text-align: center;">👥 MULTIPLAYER</h2>
+            <div style="display: flex; gap: 20px; margin: 30px 0;">
+                <button class="auth-btn" onclick="createRoom()">CREATE</button>
+                <button class="auth-btn" onclick="joinRoom()">JOIN</button>
+            </div>
+            <input type="text" id="roomCode" class="auth-input" placeholder="ENTER CODE">
+            <div id="roomsList" style="color: white; margin-top: 20px;"></div>
+            <button class="start-btn" onclick="startMultiplayerGame()" id="startMultiplayerBtn" style="display: none;">⚔️ START GAME</button>
+        </div>
+    </div>
+
+    <!-- Tournament Modal -->
+    <div class="modal" id="tournamentModal">
+        <div class="modal-card">
+            <div class="modal-close" onclick="closeModal('tournamentModal')">×</div>
+            <h2 style="color: white; font-family: 'Anton'; text-align: center;">🏆 TOURNAMENT</h2>
+            <div style="display: flex; gap: 20px; margin: 30px 0;">
+                <button class="auth-btn" onclick="createTournament()">CREATE</button>
+                <button class="auth-btn" onclick="joinTournament()">JOIN</button>
+            </div>
+            <input type="text" id="tournamentCode" class="auth-input" placeholder="ENTER CODE">
+            <div id="tournamentBracket" style="color: white; margin-top: 20px;"></div>
+            <button class="start-btn" onclick="startTournament()" id="startTournamentBtn" style="display: none;">⚔️ START TOURNAMENT</button>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // ==================== QUESTION BANK ====================
+        const pythonQuestions = [
+            { q: "What is Python?", o: ["Snake", "Programming Language", "Game", "Movie"], c: 1, points: 10 },
+            { q: "Which symbol is used for comments in Python?", o: ["//", "/* */", "#", "--"], c: 2, points: 10 },
+            { q: "What is the output of 2**3?", o: ["6", "8", "9", "5"], c: 1, points: 10 },
+            { q: "Which is a mutable data type?", o: ["Tuple", "String", "List", "Int"], c: 2, points: 10 },
+            { q: "What does PIP stand for?", o: ["Python Installer", "Pip Installs Packages", "Python Index", "Package Installer"], c: 1, points: 10 },
+            { q: "What is the output of print('Hello'*2)?", o: ["HelloHello", "Hello2", "Error", "Hello*2"], c: 0, points: 10 },
+            { q: "Which function is used to get input from user?", o: ["input()", "get()", "scan()", "read()"], c: 0, points: 10 },
+            { q: "What is the correct file extension for Python?", o: [".py", ".python", ".p", ".pt"], c: 0, points: 10 },
+            { q: "Which keyword is used to define a function?", o: ["func", "def", "function", "define"], c: 1, points: 10 },
+            { q: "What is the output of len('python')?", o: ["5", "6", "7", "4"], c: 1, points: 10 },
+            { q: "Which of these is a loop in Python?", o: ["if", "else", "for", "elif"], c: 2, points: 10 },
+            { q: "What is the output of 10//3?", o: ["3.33", "3", "4", "3.0"], c: 1, points: 10 },
+            { q: "How do you create a list in Python?", o: ["{}", "[]", "()", "<>"], c: 1, points: 10 },
+            { q: "Which method adds an item to a list?", o: ["add()", "append()", "insert()", "push()"], c: 1, points: 10 },
+            { q: "What is the output of 'hello'.upper()?", o: ["HELLO", "hello", "Hello", "HELLO!"], c: 0, points: 10 },
+            { q: "Which keyword is used to import modules?", o: ["include", "import", "using", "load"], c: 1, points: 10 },
+            { q: "What is the output of type(3.14)?", o: ["int", "float", "str", "bool"], c: 1, points: 10 },
+            { q: "How do you start a for loop?", o: ["for i in range", "for i = 1 to 10", "foreach i", "loop i"], c: 0, points: 10 },
+            { q: "What does 'break' do?", o: ["Stop loop", "Continue loop", "Skip iteration", "Exit program"], c: 0, points: 10 },
+            { q: "What is the output of bool(0)?", o: ["True", "False", "None", "Error"], c: 1, points: 10 },
+            { q: "How to create a dictionary?", o: ["[]", "{}", "()", "<>"], c: 1, points: 10 },
+            { q: "What is the output of '2' + '2'?", o: ["4", "22", "Error", "2+2"], c: 1, points: 10 },
+            { q: "Which function converts to string?", o: ["int()", "str()", "float()", "bool()"], c: 1, points: 10 },
+            { q: "What is the output of 5 == 5?", o: ["True", "False", "5", "Error"], c: 0, points: 10 },
+            { q: "How to check length of string?", o: ["size()", "length()", "len()", "count()"], c: 2, points: 10 },
+            { q: "What is a correct variable name?", o: ["2var", "my-var", "my_var", "var 2"], c: 2, points: 10 },
+            { q: "What does 'continue' do?", o: ["Skip to next iteration", "Stop loop", "Exit", "Restart"], c: 0, points: 10 },
+            { q: "What is the output of 3*'a'?", o: ["aaa", "3a", "a3", "Error"], c: 0, points: 10 },
+            { q: "Which is not a data type?", o: ["int", "float", "char", "str"], c: 2, points: 10 },
+            { q: "How to get last character of string 's'?", o: ["s[0]", "s[-1]", "s[last]", "s[end]"], c: 1, points: 10 },
+            { q: "What is the output of max(1,5,3)?", o: ["1", "5", "3", "Error"], c: 1, points: 10 },
+            { q: "Which method removes last item from list?", o: ["remove()", "pop()", "delete()", "drop()"], c: 1, points: 10 },
+            { q: "What is the output of 10%3?", o: ["1", "2", "3", "0"], c: 0, points: 10 },
+            { q: "How to write an if statement?", o: ["if x==5:", "if x=5:", "if (x==5)", "if x==5 then"], c: 0, points: 10 },
+            { q: "What is the output of 'abc'.find('b')?", o: ["0", "1", "2", "3"], c: 1, points: 10 },
+            { q: "Which is a valid comment?", o: ["# comment", "// comment", "/* comment */", "-- comment"], c: 0, points: 10 },
+            { q: "What does 'pass' do?", o: ["Nothing", "Skip", "Stop", "Continue"], c: 0, points: 10 },
+            { q: "How to create a tuple?", o: ["[]", "{}", "()", "<>"], c: 2, points: 10 },
+            { q: "What is the output of list(range(3))?", o: ["[0,1,2]", "[1,2,3]", "[0,1,2,3]", "Error"], c: 0, points: 10 },
+            { q: "Which function gives square root?", o: ["sqrt()", "math.sqrt()", "root()", "pow()"], c: 1, points: 10 },
+            { q: "What is the output of 'hello'[1:3]?", o: ["hel", "ell", "el", "llo"], c: 1, points: 10 },
+            { q: "How to check if key exists in dict?", o: ["in", "exists()", "has_key()", "contains()"], c: 0, points: 10 },
+            { q: "What is the output of 0.1+0.2?", o: ["0.3", "0.30000000000000004", "0.30", "Error"], c: 1, points: 10 },
+            { q: "Which is not a Python framework?", o: ["Django", "Flask", "React", "FastAPI"], c: 2, points: 10 },
+            { q: "What does 'self' refer to?", o: ["Class itself", "Instance", "Method", "Variable"], c: 1, points: 10 },
+            { q: "How to open a file for reading?", o: ["open('file','r')", "open('file','w')", "read('file')", "file.open()"], c: 0, points: 10 },
+            { q: "What is the output of 'A' < 'a'?", o: ["True", "False", "Error", "None"], c: 0, points: 10 },
+            { q: "Which exception is raised for division by zero?", o: ["ValueError", "ZeroDivisionError", "TypeError", "NameError"], c: 1, points: 10 },
+            { q: "How to make a class in Python?", o: ["class MyClass:", "def class:", "new class:", "create class:"], c: 0, points: 10 },
+            { q: "What is the output of isinstance(5, int)?", o: ["True", "False", "Error", "None"], c: 0, points: 10 }
+        ];
+
+        const javascriptQuestions = [
+            { q: "What is JavaScript?", o: ["Java", "Scripting Language", "Database", "OS"], c: 1, points: 10 },
+            { q: "Which symbol is used for comments in JavaScript?", o: ["//", "#", "/* */", "--"], c: 0, points: 10 },
+            { q: "What is the output of 2+'2'?", o: ["4", "22", "Error", "2+2"], c: 1, points: 10 },
+            { q: "How to declare a variable in JavaScript?", o: ["var", "let", "const", "All of above"], c: 3, points: 10 },
+            { q: "What is the output of typeof null?", o: ["null", "undefined", "object", "string"], c: 2, points: 10 },
+            { q: "Which method adds element to end of array?", o: ["push()", "pop()", "shift()", "unshift()"], c: 0, points: 10 },
+            { q: "What is the correct way to write a function?", o: ["function myFunc()", "def myFunc()", "func myFunc()", "create myFunc()"], c: 0, points: 10 },
+            { q: "What is the output of 5 == '5'?", o: ["True", "False", "Error", "5"], c: 0, points: 10 },
+            { q: "What is the output of 5 === '5'?", o: ["True", "False", "Error", "5"], c: 1, points: 10 },
+            { q: "How to find length of array?", o: ["size()", "length", "count()", "len()"], c: 1, points: 10 },
+            { q: "Which is not a JavaScript framework?", o: ["React", "Angular", "Vue", "Django"], c: 3, points: 10 },
+            { q: "What does DOM stand for?", o: ["Document Object Model", "Data Object Model", "Document Oriented Model", "Digital Output Model"], c: 0, points: 10 },
+            { q: "How to write an if statement?", o: ["if (x==5)", "if x==5", "if x==5 then", "if (x==5) then"], c: 0, points: 10 },
+            { q: "What is the output of Boolean(0)?", o: ["true", "false", "0", "undefined"], c: 1, points: 10 },
+            { q: "Which method removes last element from array?", o: ["pop()", "push()", "shift()", "unshift()"], c: 0, points: 10 },
+            { q: "What is JSON?", o: ["JavaScript Object Notation", "Java Source Object", "JavaScript Online", "Java Standard Output"], c: 0, points: 10 },
+            { q: "How to parse JSON string?", o: ["JSON.parse()", "JSON.stringify()", "parse.JSON()", "stringify.JSON()"], c: 0, points: 10 },
+            { q: "What is the output of 'hello'.toUpperCase()?", o: ["HELLO", "hello", "Hello", "HELLO!"], c: 0, points: 10 },
+            { q: "Which loop is used for objects?", o: ["for", "while", "for...in", "do...while"], c: 2, points: 10 },
+            { q: "What does 'this' refer to?", o: ["Current object", "Previous object", "Global", "Function"], c: 0, points: 10 },
+            { q: "How to create an array?", o: ["[]", "{}", "()", "<>"], c: 0, points: 10 },
+            { q: "What is the output of 3 + true?", o: ["3true", "4", "Error", "3"], c: 1, points: 10 },
+            { q: "Which is not a data type?", o: ["number", "string", "boolean", "character"], c: 3, points: 10 },
+            { q: "How to check type of variable?", o: ["typeof", "type", "instanceof", "getType"], c: 0, points: 10 },
+            { q: "What is closure in JavaScript?", o: ["Function with access to outer scope", "Closed function", "Private function", "Inner function"], c: 0, points: 10 },
+            { q: "What is the output of 1 + '1' - 1?", o: ["11", "10", "1", "Error"], c: 1, points: 10 },
+            { q: "How to create an object?", o: ["{}", "[]", "()", "<>"], c: 0, points: 10 },
+            { q: "What does NaN stand for?", o: ["Not a Number", "Null and Null", "Number and Number", "Not a Null"], c: 0, points: 10 },
+            { q: "Which method converts to string?", o: ["toString()", "toNumber()", "toStr()", "string()"], c: 0, points: 10 },
+            { q: "What is the output of 10 > 5 > 3?", o: ["true", "false", "Error", "10>5>3"], c: 1, points: 10 },
+            { q: "How to write a comment?", o: ["// comment", "# comment", "/* comment */", "All of above"], c: 3, points: 10 },
+            { q: "What is the output of typeof NaN?", o: ["number", "NaN", "undefined", "object"], c: 0, points: 10 },
+            { q: "Which is a valid variable name?", o: ["2var", "my-var", "my_var", "var 2"], c: 2, points: 10 },
+            { q: "What does '===' check?", o: ["Value only", "Type only", "Value and Type", "Reference"], c: 2, points: 10 },
+            { q: "How to add element at beginning of array?", o: ["unshift()", "push()", "shift()", "pop()"], c: 0, points: 10 },
+            { q: "What is the output of [1,2,3].length?", o: ["2", "3", "4", "Error"], c: 1, points: 10 },
+            { q: "Which is a JavaScript framework?", o: ["React", "Django", "Flask", "Laravel"], c: 0, points: 10 },
+            { q: "What is the output of '5' - 3?", o: ["2", "53", "Error", "8"], c: 0, points: 10 },
+            { q: "How to call a function?", o: ["myFunc()", "call myFunc", "myFunc", "function myFunc"], c: 0, points: 10 },
+            { q: "What is the output of null == undefined?", o: ["true", "false", "Error", "null"], c: 0, points: 10 },
+            { q: "What is the output of null === undefined?", o: ["true", "false", "Error", "null"], c: 1, points: 10 },
+            { q: "How to write a for loop?", o: ["for(i=0;i<5;i++)", "for i=0 to 5", "foreach i in range", "loop i=0 to5"], c: 0, points: 10 },
+            { q: "What is the output of Math.max(1,5,3)?", o: ["1", "5", "3", "NaN"], c: 1, points: 10 },
+            { q: "Which method returns a portion of string?", o: ["slice()", "cut()", "part()", "sub()"], c: 0, points: 10 },
+            { q: "What is the output of 'hello'.indexOf('e')?", o: ["0", "1", "2", "3"], c: 1, points: 10 },
+            { q: "How to create a promise?", o: ["new Promise()", "Promise.create()", "create Promise()", "new Promise"], c: 0, points: 10 },
+            { q: "What is the output of Boolean('false')?", o: ["true", "false", "Error", "undefined"], c: 0, points: 10 },
+            { q: "Which is not a loop?", o: ["for", "while", "do while", "if"], c: 3, points: 10 },
+            { q: "What is the output of 2 + 2 + '2'?", o: ["42", "222", "4", "22"], c: 0, points: 10 },
+            { q: "What does 'use strict' do?", o: ["Enforces stricter parsing", "Uses strict mode", "Both", "None"], c: 2, points: 10 }
+        ];
+
+        const scienceQuestions = [
+            { q: "What is the SI unit of force?", o: ["Watt", "Joule", "Newton", "Pascal"], c: 2, points: 10 },
+            { q: "Which planet is known as Red Planet?", o: ["Venus", "Mars", "Jupiter", "Saturn"], c: 1, points: 10 },
+            { q: "What is H2O commonly known as?", o: ["Oxygen", "Hydrogen", "Water", "Salt"], c: 2, points: 10 },
+            { q: "How many bones in human body?", o: ["206", "208", "210", "200"], c: 0, points: 10 },
+            { q: "Which gas do plants absorb from atmosphere?", o: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Hydrogen"], c: 1, points: 10 },
+            { q: "What is the hardest natural substance?", o: ["Gold", "Iron", "Diamond", "Platinum"], c: 2, points: 10 },
+            { q: "Which part of plant conducts photosynthesis?", o: ["Root", "Stem", "Leaf", "Flower"], c: 2, points: 10 },
+            { q: "What is the boiling point of water?", o: ["90°C", "100°C", "110°C", "120°C"], c: 1, points: 10 },
+            { q: "Which planet is closest to Sun?", o: ["Venus", "Earth", "Mercury", "Mars"], c: 2, points: 10 },
+            { q: "What is the largest organ in human body?", o: ["Heart", "Brain", "Skin", "Liver"], c: 2, points: 10 },
+            { q: "Which vitamin is produced by sunlight?", o: ["Vitamin A", "Vitamin B", "Vitamin C", "Vitamin D"], c: 3, points: 10 },
+            { q: "What is the chemical symbol for gold?", o: ["Go", "Gd", "Au", "Ag"], c: 2, points: 10 },
+            { q: "How many teeth in adult human?", o: ["28", "30", "32", "34"], c: 2, points: 10 },
+            { q: "Which gas makes up most of Earth's atmosphere?", o: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Hydrogen"], c: 2, points: 10 },
+            { q: "What is the speed of light?", o: ["3×10⁸ m/s", "3×10⁶ m/s", "3×10⁵ m/s", "3×10⁷ m/s"], c: 0, points: 10 },
+            { q: "Which animal can live longest without water?", o: ["Camel", "Giraffe", "Kangaroo", "Elephant"], c: 0, points:  10 },
+            { q: "What is the largest planet in solar system?", o: ["Earth", "Saturn", "Jupiter", "Neptune"], c: 2, points: 10 },
+            { q: "Which blood type is universal donor?", o: ["A", "B", "AB", "O"], c: 3, points: 10 },
+            { q: "What is the atomic number of carbon?", o: ["4", "5", "6", "7"], c: 2, points: 10 },
+            { q: "Which sense is associated with the tongue?", o: ["Sight", "Hearing", "Taste", "Smell"], c: 2, points: 10 },
+            { q: "What causes rain?", o: ["Condensation", "Evaporation", "Precipitation", "Transpiration"], c: 2, points: 10 },
+            { q: "Which is not a state of matter?", o: ["Solid", "Liquid", "Gas", "Energy"], c: 3, points: 10 },
+            { q: "What is the smallest unit of life?", o: ["Atom", "Cell", "Molecule", "Tissue"], c: 1, points: 10 },
+            { q: "Which planet has rings around it?", o: ["Mars", "Jupiter", "Saturn", "Uranus"], c: 2, points: 10 },
+            { q: "What is the freezing point of water?", o: ["-1°C", "0°C", "1°C", "2°C"], c: 1, points: 10 }
+        ];
+
+        const historyQuestions = [
+            { q: "Who was the first Prime Minister of India?", o: ["Gandhi", "Nehru", "Patel", "Bose"], c: 1, points: 10 },
+            { q: "In which year did India gain independence?", o: ["1945", "1946", "1947", "1948"], c: 2, points: 10 },
+            { q: "Who built the Taj Mahal?", o: ["Akbar", "Shah Jahan", "Aurangzeb", "Humayun"], c: 1, points: 10 },
+            { q: "Who is known as the 'Father of the Nation' in India?", o: ["Nehru", "Gandhi", "Patel", "Ambedkar"], c: 1, points: 10 },
+            { q: "Which year did World War II end?", o: ["1944", "1945", "1946", "1947"], c: 1, points: 10 },
+            { q: "Who discovered America?", o: ["Vasco da Gama", "Columbus", "Magellan", "Cook"], c: 1, points: 10 },
+            { q: "Who was the first Emperor of the Maurya dynasty?", o: ["Ashoka", "Chandragupta", "Bindusara", "Harsha"], c: 1, points: 10 },
+            { q: "Which battle was fought in 1857?", o: ["Plassey", "Buxar", "Panipat", "Revolt of 1857"], c: 3, points: 10 },
+            { q: "Who wrote the Indian National Anthem?", o: ["Tagore", "Premchand", "Iqbal", "Sarojini"], c: 0, points: 10 },
+            { q: "Which is the oldest civilization?", o: ["Egyptian", "Mesopotamian", "Indus Valley", "Chinese"], c: 2, points: 10 },
+            { q: "Who was the first President of India?", o: ["Nehru", "Rajendra Prasad", "Radhakrishnan", "Patel"], c: 1, points: 10 },
+            { q: "Which year did the French Revolution start?", o: ["1789", "1799", "1776", "1815"], c: 0, points: 10 },
+            { q: "Who was known as the 'Iron Man of India'?", o: ["Patel", "Gandhi", "Bose", "Nehru"], c: 0, points: 10 },
+            { q: "Which Mughal emperor built the Red Fort?", o: ["Akbar", "Shah Jahan", "Aurangzeb", "Humayun"], c: 1, points: 10 },
+            { q: "Who invented the printing press?", o: ["Gutenberg", "Edison", "Einstein", "Newton"], c: 0, points: 10 },
+            { q: "Which was the first capital of British India?", o: ["Delhi", "Mumbai", "Kolkata", "Chennai"], c: 2, points: 10 },
+            { q: "Who led the Salt March in 1930?", o: ["Nehru", "Gandhi", "Patel", "Ambedkar"], c: 1, points: 10 },
+            { q: "Which year did the Titanic sink?", o: ["1910", "1911", "1912", "1913"], c: 2, points: 10 },
+            { q: "Who was the last Mughal emperor?", o: ["Akbar", "Shah Jahan", "Bahadur Shah Zafar", "Aurangzeb"], c: 2, points: 10 },
+            { q: "Which country built the Great Wall?", o: ["India", "China", "Japan", "Mongolia"], c: 1, points: 10 },
+            { q: "Who discovered the sea route to India?", o: ["Columbus", "Vasco da Gama", "Magellan", "Cook"], c: 1, points: 10 },
+            { q: "Which year did World War I start?", o: ["1912", "1913", "1914", "1915"], c: 2, points: 10 },
+            { q: "Who was the first woman Prime Minister of India?", o: ["Indira Gandhi", "Sonia Gandhi", "Pratibha Patil", "Sarojini Naidu"], c: 0, points: 10 },
+            { q: "Which empire did Genghis Khan rule?", o: ["Roman", "Mongol", "Ottoman", "Persian"], c: 1, points: 10 },
+            { q: "Who invented the telephone?", o: ["Bell", "Edison", "Tesla", "Marconi"], c: 0, points: 10 }
+        ];
+
+        const questionBank = {
+            python: pythonQuestions,
+            javascript: javascriptQuestions,
+            science: scienceQuestions,
+            history: historyQuestions
+        };
+
+        // Badges
+        const badges = {
+            bronze: [
+                { id: 'beginner', name: 'NOVICE', icon: '🌱', req: 'First win' },
+                { id: 'learner', name: 'QUICK LEARNER', icon: '⚡', req: '5 correct' }
+            ],
+            silver: [
+                { id: 'warrior', name: 'WARRIOR', icon: '⚔️', req: '10 wins' },
+                { id: 'sharp', name: 'SHARP MIND', icon: '🧠', req: '80% accuracy' }
+            ],
+            gold: [
+                { id: 'champion', name: 'CHAMPION', icon: '🏆', req: '25 wins' },
+                { id: 'genius', name: 'GENIUS', icon: '💡', req: '90% accuracy' }
+            ],
+            diamond: [
+                { id: 'legend', name: 'LEGEND', icon: '👑', req: '50 wins' },
+                { id: 'immortal', name: 'IMMORTAL', icon: '♾️', req: '30 day streak' }
+            ]
+        };
+
+        // Shop items
+        const shopItems = {
+            hats: [
+                { id: 'crown', name: 'CROWN', icon: '👑', price: 500 },
+                { id: 'wizard', name: 'WIZARD HAT', icon: '🧙', price: 300 },
+                { id: 'ninja', name: 'NINJA MASK', icon: '🥷', price: 400 }
+            ],
+            accessories: [
+                { id: 'glasses', name: 'COOL GLASSES', icon: '👓', price: 200 },
+                { id: 'sword', name: 'SWORD', icon: '⚔️', price: 600 }
+            ],
+            effects: [
+                { id: 'fire', name: 'FIRE AURA', icon: '🔥', price: 1000 },
+                { id: 'sparkle', name: 'SPARKLES', icon: '✨', price: 400 }
+            ]
+        };
+
+        // ==================== USER SYSTEM ====================
+        let users = JSON.parse(localStorage.getItem('brainbattles_ultimate_3d')) || {};
+        let currentUser = null;
+        let currentUserData = null;
+        let gameMode = 'classic';
+        let currentQuiz = null;
+        let powerups = { '50-50': 3, 'double': 2, 'skip': 1, 'hint': 3 };
+        let voiceActive = false;
+        let recognition = null;
+        let dailyStreak = localStorage.getItem('dailyStreak') ? parseInt(localStorage.getItem('dailyStreak')) : 0;
+        let lastPlayed = localStorage.getItem('lastPlayed');
+
+        // Multiplayer System
+        let multiplayer = {
+            rooms: {},
+            currentRoom: null,
+            
+            createRoom() {
+                if (!currentUserData) { showToast('Login first!', 'error'); return; }
+                const code = Math.random().toString(36).substring(2, 8).toUpperCase();
+                this.rooms[code] = {
+                    host: currentUser,
+                    players: [currentUser],
+                    status: 'waiting'
+                };
+                showToast(`Room created! Code: ${code}`, 'success');
+                updateRoomsList();
+                document.getElementById('startMultiplayerBtn').style.display = 'block';
+            },
+            
+            joinRoom(code) {
+                if (!currentUserData) { showToast('Login first!', 'error'); return; }
+                code = code.toUpperCase();
+                if (this.rooms[code]) {
+                    this.rooms[code].players.push(currentUser);
+                    this.currentRoom = code;
+                    showToast(`Joined room ${code}!`, 'success');
+                    updateRoomsList();
+                    if (this.rooms[code].players.length >= 2) {
+                        document.getElementById('startMultiplayerBtn').style.display = 'block';
+                    }
+                } else {
+                    showToast('Room not found!', 'error');
+                }
+            },
+            
+            startGame() {
+                if (!this.currentRoom) return;
+                const room = this.rooms[this.currentRoom];
+                if (room.players.length < 2) {
+                    showToast('Need at least 2 players!', 'error');
+                    return;
+                }
+                room.status = 'playing';
+                closeModal('multiplayerModal');
+                showToast(`Game started with ${room.players.length} players!`, 'success');
+                startQuiz('python');
+            }
+        };
+
+        // Tournament System
+        let tournament = {
+            tournaments: {},
+            currentTournament: null,
+            
+            create() {
+                if (!currentUserData) { showToast('Login first!', 'error'); return; }
+                const code = Math.random().toString(36).substring(2, 8).toUpperCase();
+                this.tournaments[code] = {
+                    host: currentUser,
+                    players: [currentUser],
+                    maxPlayers: 8,
+                    bracket: []
+                };
+                showToast(`Tournament created! Code: ${code}`, 'success');
+                this.currentTournament = code;
+                updateTournamentBracket();
+                document.getElementById('startTournamentBtn').style.display = 'block';
+            },
+            
+            join(code) {
+                if (!currentUserData) { showToast('Login first!', 'error'); return; }
+                code = code.toUpperCase();
+                if (this.tournaments[code]) {
+                    this.tournaments[code].players.push(currentUser);
+                    showToast(`Joined tournament ${code}!`, 'success');
+                    updateTournamentBracket();
+                    if (this.tournaments[code].players.length >= 4) {
+                        document.getElementById('startTournamentBtn').style.display = 'block';
+                    }
+                } else {
+                    showToast('Tournament not found!', 'error');
+                }
+            },
+            
+            start() {
+                if (!this.currentTournament) return;
+                const t = this.tournaments[this.currentTournament];
+                if (t.players.length < 4) {
+                    showToast('Need at least 4 players!', 'error');
+                    return;
+                }
+                // Create bracket
+                let shuffled = [...t.players].sort(() => Math.random() - 0.5);
+                for (let i = 0; i < shuffled.length; i += 2) {
+                    t.bracket.push({
+                        player1: shuffled[i],
+                        player2: shuffled[i+1] || 'BYE',
+                        winner: null
+                    });
+                }
+                closeModal('tournamentModal');
+                showToast('Tournament started!', 'success');
+                updateTournamentBracket();
+                startQuiz('python');
+            }
+        };
+
+        // Voice Recognition
+        function initVoice() {
+            if ('webkitSpeechRecognition' in window) {
+                recognition = new webkitSpeechRecognition();
+                recognition.continuous = false;
+                recognition.lang = 'en-US';
+                
+                recognition.onstart = () => {
+                    document.getElementById('voiceBtn').classList.add('listening');
+                    voiceActive = true;
+                    showToast('🎤 Listening...', 'info');
+                };
+                
+                recognition.onend = () => {
+                    document.getElementById('voiceBtn').classList.remove('listening');
+                    voiceActive = false;
+                };
+                
+                recognition.onresult = (event) => {
+                    const text = event.results[0][0].transcript.toLowerCase();
+                    showToast('Heard: ' + text, 'info');
+                    processVoiceCommand(text);
+                };
+            }
+        }
+
+        function toggleVoice() {
+            if (!recognition) {
+                showToast('Voice not supported!', 'error');
+                return;
+            }
+            if (voiceActive) {
+                recognition.stop();
+            } else {
+                recognition.start();
+            }
+        }
+
+        function processVoiceCommand(text) {
+            if (text.includes('start') || text.includes('battle')) quickBattle();
+            else if (text.includes('option 1') || text.includes('one')) selectOption(0);
+            else if (text.includes('option 2') || text.includes('two')) selectOption(1);
+            else if (text.includes('option 3') || text.includes('three')) selectOption(2);
+            else if (text.includes('option 4') || text.includes('four')) selectOption(3);
+            else if (text.includes('next')) nextQuestion();
+            else if (text.includes('fifty')) usePowerup('50-50');
+            else if (text.includes('double')) usePowerup('double');
+            else if (text.includes('skip')) usePowerup('skip');
+            else if (text.includes('hint')) usePowerup('hint');
+            else if (text.includes('python')) startQuiz('python');
+            else if (text.includes('javascript')) startQuiz('javascript');
+            else if (text.includes('science')) startQuiz('science');
+            else if (text.includes('history')) startQuiz('history');
+        }
+
+        // Save/Load
+        function saveUsers() {
+            localStorage.setItem('brainbattles_ultimate_3d', JSON.stringify(users));
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            document.getElementById('toastContainer').appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Auth Functions
+        function showAuthModal() {
+            document.getElementById('authModal').classList.add('active');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        function switchAuthTab(tab) {
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+            if (tab === 'login') {
+                document.querySelectorAll('.auth-tab')[0].classList.add('active');
+                document.getElementById('loginForm').classList.add('active');
+            } else {
+                document.querySelectorAll('.auth-tab')[1].classList.add('active');
+                document.getElementById('registerForm').classList.add('active');
+            }
+        }
+
+        function handleRegister() {
+            const username = document.getElementById('regUsername').value.trim().toUpperCase();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const confirm = document.getElementById('regConfirm').value;
+
+            if (!username || !email || !password || !confirm) {
+                showToast('Fill all fields!', 'error');
+                return;
+            }
+            if (password !== confirm) {
+                showToast('Passwords do not match!', 'error');
+                return;
+            }
+            if (users[username]) {
+                showToast('Username exists!', 'error');
+                return;
+            }
+
+            users[username] = {
+                password: btoa(password),
+                email: email,
+                avatar: '🧑',
+                bio: '⚔️ READY TO BATTLE!',
+                points: 0,
+                level: 1,
+                wins: 0,
+                accuracy: 0,
+                gamesPlayed: 0,
+                correctAnswers: 0,
+                totalQuestions: 0,
+                badges: [],
+                powerups: { '50-50': 3, 'double': 2, 'skip': 1, 'hint': 3 },
+                history: []
+            };
+
+            saveUsers();
+            showToast('Registration successful!', 'success');
+            switchAuthTab('login');
+        }
+
+        function handleLogin() {
+            const username = document.getElementById('loginUsername').value.trim().toUpperCase();
+            const password = document.getElementById('loginPassword').value;
+
+            if (!username || !password) {
+                showToast('Enter credentials!', 'error');
+                return;
+            }
+            if (!users[username] || users[username].password !== btoa(password)) {
+                showToast('Invalid credentials!', 'error');
+                return;
+            }
+
+            currentUser = username;
+            currentUserData = users[username];
+            powerups = currentUserData.powerups;
+
+            // Daily streak
+            const today = new Date().toDateString();
+            if (lastPlayed === today) {
+                // Already played
+            } else if (lastPlayed === new Date(Date.now() - 86400000).toDateString()) {
+                dailyStreak++;
+                if (dailyStreak % 7 === 0) {
+                    currentUserData.points += 200;
+                    showToast(`🔥 ${dailyStreak} DAY STREAK! +200 BONUS!`, 'success');
+                }
+            } else {
+                dailyStreak = 1;
+            }
+            lastPlayed = today;
+            localStorage.setItem('dailyStreak', dailyStreak);
+            localStorage.setItem('lastPlayed', lastPlayed);
+
+            closeModal('authModal');
+            updateUI();
+            updatePowerupsUI();
+            showToast(`Welcome ${username}!`, 'success');
+            
+            // Enable options
+            document.querySelectorAll('.option-btn').forEach(btn => btn.disabled = false);
+            document.getElementById('question').textContent = 'Select a topic to start!';
+        }
+
+        function logout() {
+            if (currentUserData) {
+                currentUserData.powerups = powerups;
+                saveUsers();
+            }
+            currentUser = null;
+            currentUserData = null;
+            updateUI();
+            showToast('Logged out!', 'info');
+            
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.disabled = true;
+            });
+            document.getElementById('question').textContent = 'LOGIN TO START BATTLE!';
+            document.getElementById('nextBtn').disabled = true;
+        }
+
+        // Switch Sections
+        function switchSection(section, element) {
+            if (element) {
+                document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+                element.classList.add('active');
+            }
+            document.getElementById('battleSection').classList.remove('active');
+            document.getElementById('profileSection').classList.remove('active');
+            document.getElementById('topicsSection').classList.remove('active');
+            document.getElementById('badgesSection').classList.remove('active');
+            document.getElementById('leaderboardSection').classList.remove('active');
+            document.getElementById('shopSection').classList.remove('active');
+            document.getElementById(section + 'Section').classList.add('active');
+            
+            if (section === 'badges') updateBadges();
+            if (section === 'leaderboard') updateLeaderboard();
+            if (section === 'shop') loadShop();
+        }
+
+        // Quiz Functions
+        function startQuiz(topic) {
+            if (!currentUserData) {
+                showToast('Please login first!', 'error');
+                showAuthModal();
+                return;
+            }
+
+            let questions = [...questionBank[topic]].sort(() => Math.random() - 0.5).slice(0, 5);
+
+            currentQuiz = {
+                topic: topic,
+                questions: questions,
+                currentIndex: 0,
+                score: 0,
+                selectedOption: null,
+                powerupsUsed: []
+            };
+
+            switchSection('battle');
+            document.getElementById('currentCategory').textContent = 
+                topic === 'python' ? '💻 PYTHON' :
+                topic === 'javascript' ? '💻 JAVASCRIPT' :
+                topic === 'science' ? '🔬 SCIENCE' : '📜 HISTORY';
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if (!currentQuiz) return;
+
+            const q = currentQuiz.questions[currentQuiz.currentIndex];
+            document.getElementById('roundInfo').textContent = 
+                `${gameMode.toUpperCase()} • Q${currentQuiz.currentIndex + 1}/${currentQuiz.questions.length}`;
+            document.getElementById('question').textContent = q.q;
+
+            let optionsHtml = '';
+            q.o.forEach((opt, index) => {
+                optionsHtml += `<button class="option-btn" onclick="selectOption(${index})">${opt}</button>`;
+            });
+            document.getElementById('options').innerHTML = optionsHtml;
+            document.getElementById('nextBtn').disabled = true;
+        }
+
+        function selectOption(index) {
+            if (!currentQuiz || currentQuiz.selectedOption !== null || !currentUserData) return;
+
+            const q = currentQuiz.questions[currentQuiz.currentIndex];
+            const isCorrect = (index === q.c);
+
+            currentQuiz.selectedOption = index;
+
+            document.querySelectorAll('.option-btn').forEach(btn => btn.disabled = true);
+            document.querySelectorAll('.option-btn').forEach((btn, i) => {
+                if (i === q.c) btn.classList.add('correct');
+                else if (i === index && !isCorrect) btn.classList.add('wrong');
+            });
+
+            if (isCorrect) {
+                let points = q.points || 10;
+                if (currentQuiz.powerupsUsed.includes('double')) points *= 2;
+                
+                currentQuiz.score++;
+                currentUserData.points += points;
+                currentUserData.correctAnswers = (currentUserData.correctAnswers || 0) + 1;
+                currentUserData.totalQuestions = (currentUserData.totalQuestions || 0) + 1;
+                currentUserData.accuracy = Math.round((currentUserData.correctAnswers / currentUserData.totalQuestions) * 100);
+                
+                const newLevel = Math.floor(currentUserData.points / 100) + 1;
+                if (newLevel > currentUserData.level) {
+                    currentUserData.level = newLevel;
+                    showToast(`🎉 LEVEL UP! Level ${newLevel}!`, 'success');
+                }
+                
+                showToast('⚔️ CORRECT!', 'success');
+            } else {
+                currentUserData.totalQuestions = (currentUserData.totalQuestions || 0) + 1;
+                currentUserData.accuracy = Math.round((currentUserData.correctAnswers / currentUserData.totalQuestions) * 100);
+                showToast(`❌ WRONG! Answer: ${q.o[q.c]}`, 'error');
+            }
+
+            updateUI();
+            document.getElementById('nextBtn').disabled = false;
+            saveUsers();
+        }
+
+        function nextQuestion() {
+            if (!currentQuiz) return;
+
+            currentQuiz.currentIndex++;
+
+            if (currentQuiz.currentIndex < currentQuiz.questions.length) {
+                currentQuiz.selectedOption = null;
+                showQuestion();
+            } else {
+                // Game complete
+                if (currentQuiz.score >= 3) {
+                    currentUserData.wins++;
+                    currentUserData.streak = (currentUserData.streak || 0) + 1;
+                } else {
+                    currentUserData.streak = 0;
+                }
+
+                currentUserData.gamesPlayed++;
+                currentUserData.history = currentUserData.history || [];
+                currentUserData.history.unshift({
+                    date: new Date().toLocaleDateString(),
+                    topic: currentQuiz.topic,
+                    score: currentQuiz.score,
+                    total: currentQuiz.questions.length,
+                    points: currentQuiz.score * 10,
+                    won: currentQuiz.score >= 3
+                });
+
+                // Check badges
+                if (currentUserData.wins >= 1 && !currentUserData.badges.includes('beginner')) {
+                    currentUserData.badges.push('beginner');
+                    showToast('🏆 BADGE: NOVICE!', 'success');
+                }
+                if (currentUserData.correctAnswers >= 5 && !currentUserData.badges.includes('learner')) {
+                    currentUserData.badges.push('learner');
+                    showToast('⚡ BADGE: QUICK LEARNER!', 'success');
+                }
+
+                saveUsers();
+                updateUI();
+
+                let message = currentQuiz.score === currentQuiz.questions.length ? '🏆 PERFECT!' :
+                             currentQuiz.score >= 3 ? '🎉 VICTORY!' : '😔 DEFEAT';
+                showToast(`${message} Score: ${currentQuiz.score}/${currentQuiz.questions.length}`, 
+                         currentQuiz.score >= 3 ? 'success' : 'error');
+
+                // Enable next round
+                document.getElementById('nextBtn').disabled = false;
+                document.getElementById('nextBtn').textContent = '⚔️ NEXT ROUND →';
+                document.getElementById('nextBtn').onclick = function() {
+                    startQuiz(currentQuiz.topic);
+                };
+            }
+        }
+
+        function setGameMode(mode) {
+            gameMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function quickBattle() {
+            if (!currentUserData) {
+                showAuthModal();
+                return;
+            }
+            startQuiz('python');
+        }
+
+        function usePowerup(type) {
+            if (!currentUserData || !currentQuiz || currentQuiz.selectedOption !== null) {
+                showToast('Cannot use powerup now!', 'error');
+                return;
+            }
+            if (!powerups[type] || powerups[type] <= 0) {
+                showToast('No powerups left!', 'error');
+                return;
+            }
+
+            powerups[type]--;
+            currentQuiz.powerupsUsed = currentQuiz.powerupsUsed || [];
+            currentQuiz.powerupsUsed.push(type);
+
+            if (type === '50-50') {
+                const q = currentQuiz.questions[currentQuiz.currentIndex];
+                const correct = q.o[q.c];
+                let wrongs = q.o.filter((_, i) => i !== q.c);
+                wrongs = [wrongs[Math.floor(Math.random() * wrongs.length)]];
+                q.o = [correct, ...wrongs];
+                q.c = 0;
+                showQuestion();
+                showToast('🔮 50-50 applied!', 'success');
+            } else if (type === 'double') {
+                showToast('2️⃣ Double points activated!', 'success');
+            } else if (type === 'skip') {
+                nextQuestion();
+            } else if (type === 'hint') {
+                const q = currentQuiz.questions[currentQuiz.currentIndex];
+                showToast(`💡 Hint: Answer is related to ${q.o[q.c]}`, 'info');
+            }
+
+            updatePowerupsUI();
+            saveUsers();
+        }
+
+        function updatePowerupsUI() {
+            document.getElementById('count-50').textContent = powerups['50-50'] || 0;
+            document.getElementById('count-double').textContent = powerups['double'] || 0;
+            document.getElementById('count-skip').textContent = powerups['skip'] || 0;
+            document.getElementById('count-hint').textContent = powerups['hint'] || 0;
+        }
+
+        // Update UI
+        function updateUI() {
+            if (currentUserData) {
+                document.getElementById('headerName').textContent = currentUser;
+                document.getElementById('headerLevel').textContent = `LEVEL ${currentUserData.level}`;
+                document.getElementById('headerAvatar').textContent = currentUserData.avatar;
+                
+                document.getElementById('points').textContent = currentUserData.points;
+                document.getElementById('level').textContent = currentUserData.level;
+                document.getElementById('dailyStreak').textContent = dailyStreak;
+                document.getElementById('accuracy').textContent = (currentUserData.accuracy || 0) + '%';
+                
+                document.getElementById('profileName').textContent = currentUser;
+                document.getElementById('profileAvatar').textContent = currentUserData.avatar;
+                document.getElementById('profileBio').textContent = currentUserData.bio;
+                document.getElementById('profileLevel').textContent = currentUserData.level;
+                document.getElementById('profilePoints').textContent = currentUserData.points;
+                document.getElementById('profileWins').textContent = currentUserData.wins || 0;
+                document.getElementById('profileAccuracy').textContent = (currentUserData.accuracy || 0) + '%';
+                
+                let historyHtml = '';
+                if (currentUserData.history && currentUserData.history.length > 0) {
+                    currentUserData.history.slice(0, 10).forEach(g => {
+                        historyHtml += `<div class="history-item">${g.topic} - ${g.score}/${g.total} (${g.points}pts)</div>`;
+                    });
+                } else {
+                    historyHtml = '<div class="history-item">No games yet</div>';
+                }
+                document.getElementById('gameHistory').innerHTML = historyHtml;
+            }
+        }
+
+        function updateBadges() {
+            let html = '';
+            badges.bronze.forEach(b => {
+                const unlocked = currentUserData?.badges?.includes(b.id);
+                html += `<div class="badge-item ${unlocked ? 'unlocked' : ''}"><div class="badge-icon">${b.icon}</div><div class="badge-name">${b.name}</div><div>${b.req}</div></div>`;
+            });
+            document.getElementById('bronzeBadges').innerHTML = html;
+            
+            html = '';
+            badges.silver.forEach(b => {
+                const unlocked = currentUserData?.badges?.includes(b.id);
+                html += `<div class="badge-item ${unlocked ? 'unlocked' : ''}"><div class="badge-icon">${b.icon}</div><div class="badge-name">${b.name}</div><div>${b.req}</div></div>`;
+            });
+            document.getElementById('silverBadges').innerHTML = html;
+            
+            html = '';
+            badges.gold.forEach(b => {
+                const unlocked = currentUserData?.badges?.includes(b.id);
+                html += `<div class="badge-item ${unlocked ? 'unlocked' : ''}"><div class="badge-icon">${b.icon}</div><div class="badge-name">${b.name}</div><div>${b.req}</div></div>`;
+            });
+            document.getElementById('goldBadges').innerHTML = html;
+            
+            html = '';
+            badges.diamond.forEach(b => {
+                const unlocked = currentUserData?.badges?.includes(b.id);
+                html += `<div class="badge-item ${unlocked ? 'unlocked' : ''}"><div class="badge-icon">${b.icon}</div><div class="badge-name">${b.name}</div><div>${b.req}</div></div>`;
+            });
+            document.getElementById('diamondBadges').innerHTML = html;
+        }
+
+        function updateLeaderboard() {
+            let arr = [];
+            for (let u in users) {
+                arr.push({ name: u, points: users[u].points, level: users[u].level });
+            }
+            arr.sort((a, b) => b.points - a.points);
+            
+            let html = '';
+            arr.slice(0, 10).forEach((user, i) => {
+                html += `
+                    <div class="leaderboard-item">
+                        <span class="leaderboard-rank">${i+1}</span>
+                        <span class="leaderboard-name">${user.name}</span>
+                        <span class="leaderboard-points">${user.points}</span>
+                    </div>
+                `;
+            });
+            document.getElementById('leaderboard').innerHTML = html;
+        }
+
+        function loadShop() {
+            let html = '';
+            shopItems.hats.forEach(item => {
+                html += `<div class="shop-item" onclick="buyItem('hats', '${item.id}')"><div class="shop-item-icon">${item.icon}</div><div class="shop-item-name">${item.name}</div><div class="shop-item-price">${item.price}</div></div>`;
+            });
+            shopItems.accessories.forEach(item => {
+                html += `<div class="shop-item" onclick="buyItem('accessories', '${item.id}')"><div class="shop-item-icon">${item.icon}</div><div class="shop-item-name">${item.name}</div><div class="shop-item-price">${item.price}</div></div>`;
+            });
+            shopItems.effects.forEach(item => {
+                html += `<div class="shop-item" onclick="buyItem('effects', '${item.id}')"><div class="shop-item-icon">${item.icon}</div><div class="shop-item-name">${item.name}</div><div class="shop-item-price">${item.price}</div></div>`;
+            });
+            document.getElementById('shopItems').innerHTML = html;
+        }
+
+        function buyItem(category, id) {
+            if (!currentUserData) { showToast('Login first!', 'error'); return; }
+            const item = shopItems[category].find(i => i.id === id);
+            if (currentUserData.points >= item.price) {
+                currentUserData.points -= item.price;
+                showToast(`Bought ${item.name}!`, 'success');
+                updateUI();
+                saveUsers();
+            } else {
+                showToast('Not enough points!', 'error');
+            }
+        }
+
+        function editBio() {
+            if (!currentUserData) return;
+            const newBio = prompt('Enter bio:', currentUserData.bio);
+            if (newBio) {
+                currentUserData.bio = newBio;
+                updateUI();
+                saveUsers();
+            }
+        }
+
+        function changeAvatar() {
+            if (!currentUserData) return;
+            const avatars = ['🧑', '👨‍💻', '👩‍💻', '🧙', '🦸', '⚔️', '🧠', '👑', '🔥'];
+            const idx = avatars.indexOf(currentUserData.avatar);
+            currentUserData.avatar = avatars[(idx + 1) % avatars.length];
+            updateUI();
+            saveUsers();
+        }
+
+        function showMultiplayer() {
+            document.getElementById('multiplayerModal').classList.add('active');
+            updateRoomsList();
+        }
+
+        function showTournament() {
+            document.getElementById('tournamentModal').classList.add('active');
+            updateTournamentBracket();
+        }
+
+        function createRoom() {
+            multiplayer.createRoom();
+        }
+
+        function joinRoom() {
+            const code = document.getElementById('roomCode').value;
+            multiplayer.joinRoom(code);
+        }
+
+        function startMultiplayerGame() {
+            multiplayer.startGame();
+        }
+
+        function updateRoomsList() {
+            const list = document.getElementById('roomsList');
+            let html = '';
+            for (let code in multiplayer.rooms) {
+                html += `<div class="room-item">ROOM ${code} - ${multiplayer.rooms[code].players.length}/4</div>`;
+            }
+            list.innerHTML = html || '<div class="room-item">No active rooms</div>';
+        }
+
+        function createTournament() {
+            tournament.create();
+        }
+
+        function joinTournament() {
+            const code = document.getElementById('tournamentCode').value;
+            tournament.join(code);
+        }
+
+        function startTournament() {
+            tournament.start();
+        }
+
+        function updateTournamentBracket() {
+            const bracketDiv = document.getElementById('tournamentBracket');
+            if (!tournament.currentTournament) {
+                bracketDiv.innerHTML = '<div class="room-item">No active tournament</div>';
+                return;
+            }
+            const t = tournament.tournaments[tournament.currentTournament];
+            if (!t) return;
+            
+            let html = '<div class="tournament-bracket">';
+            t.bracket.forEach((match, i) => {
+                html += `<div class="match">${match.player1} vs ${match.player2}</div>`;
+            });
+            html += '</div>';
+            bracketDiv.innerHTML = html || '<div class="room-item">Tournament not started</div>';
+        }
+
+        function filterLeaderboard() {}
+
+        // Initialize 
+        initVoice();
+        updateLeaderboard();
+        updateBadges();
+        loadShop();
+        updatePowerupsUI();
+    </script>
+</body>
+</html>
